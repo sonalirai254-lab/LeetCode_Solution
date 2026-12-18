@@ -1,0 +1,71 @@
+// 3500. Minimum Cost to Divide Array Into Subarrays  //
+
+
+
+
+class Solution(object):
+    def minimumCost(self, nums, cost, k):
+        """
+        :type nums: List[int]
+        :type cost: List[int]
+        :type k: int
+        :rtype: int
+        """
+        n = len(nums)
+
+        P = [0] * (n + 1)
+        Q = [0] * (n + 1)
+
+        for i in range(n):
+            P[i + 1] = P[i] + nums[i]
+            Q[i + 1] = Q[i] + cost[i]
+
+        INF = float('inf')
+        dp = [INF] * (n + 1)
+        dp[0] = 0
+
+        ans = INF
+
+        for t in range(1, n + 1):
+            ndp = [INF] * (n + 1)
+            hull = deque()
+
+            for r in range(t, n + 1):
+                j = r - 1
+
+                if dp[j] != INF:
+                    m = -Q[j]
+                    b = dp[j]
+
+                    while len(hull) >= 2:
+                        m1, b1 = hull[-2]
+                        m2, b2 = hull[-1]
+
+                        if (b2 - b1) * (m2 - m) >= (b - b2) * (m1 - m2):
+                            hull.pop()
+                        else:
+                            break
+
+                    hull.append((m, b))
+
+                if hull:
+                    x = P[r] + k * t
+
+                    while len(hull) >= 2:
+                        m1, b1 = hull[0]
+                        m2, b2 = hull[1]
+
+                        if m1 * x + b1 >= m2 * x + b2:
+                            hull.popleft()
+                        else:
+                            break
+
+                    m, b = hull[0]
+                    ndp[r] = x * Q[r] + m * x + b
+
+            ans = min(ans, ndp[n])
+            dp = ndp
+
+        return ans
+        
+ 
