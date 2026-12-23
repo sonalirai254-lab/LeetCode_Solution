@@ -1,0 +1,40 @@
+/////////////////////////////////////////                              2262. Total Appeal of A String                              //////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+class Solution {
+    public long appealSum(String s) {
+
+        int n = s.length();
+
+        int[] lastSeen = new int[26];
+
+
+        java.util.Arrays.fill(lastSeen, -1);
+
+        long currentAppeal = 0;
+        long totalAppeal = 0;
+
+        for (int i = 0; i < n; i++) {
+
+            char ch = s.charAt(i);
+            int index = ch - 'a';
+
+         
+            currentAppeal += i - lastSeen[index];
+
+           
+            lastSeen[index] = i;
+
+            totalAppeal += currentAppeal;
+        }
+
+        return totalAppeal;
+    }
+}
